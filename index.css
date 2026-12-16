@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #0A1F3D;
+  --navy-2: #0E2A52;
+  --navy-3: #071426;
+  --orange: #F97316;
+  --orange-2: #FF8A2A;
+  --cream: #FFF7ED;
+  --surface: #FFFFFF;
+  --muted: #F1F5F9;
+  --ink: #0F172A;
+  --muted-text: #475569;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, sans-serif;
+  background: #fff;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .font-display { font-family: 'Sora', 'Inter', system-ui, sans-serif; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #F97316; outline-offset: 2px; }
+::selection { background: #F97316; color: #fff; }
+
+/* Solar-panel field made from CSS — no external imagery */
+.panel-field {
+  background-color: #0A1F3D;
+  background-image:
+    linear-gradient(rgba(255,255,255,.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.10) 1px, transparent 1px),
+    linear-gradient(135deg, rgba(249,115,22,.28), rgba(10,31,61,0) 55%),
+    radial-gradient(560px 320px at 82% 18%, rgba(249,115,22,.42), transparent 62%),
+    radial-gradient(700px 420px at 8% 90%, rgba(56,189,248,.18), transparent 60%);
+  background-size: 52px 52px, 52px 52px, 100% 100%, 100% 100%, 100% 100%;
+}
+.panel-tile {
+  background-color: #0E2A52;
+  background-image:
+    linear-gradient(rgba(255,255,255,.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.16) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.dot-grid {
+  background-image: radial-gradient(rgba(10,31,61,.14) 1.2px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+@keyframes wa-pulse {
+  0% { transform: scale(1); opacity: .55; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+.wa-pulse::before {
+  content: "";
+  position: absolute; inset: 0; border-radius: 9999px;
+  background: #22C55E; animation: wa-pulse 1.8s ease-out infinite; z-index: -1;
+}
+@keyframes float-soft { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+.float-soft { animation: float-soft 5s ease-in-out infinite; }
